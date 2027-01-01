@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Performance Mods</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">A simple list with links</p>
+      <h1>Minecraft Performance Mods</h1>
+      <p class="lead">Find mods that make Minecraft run faster. Download one mod, or tick the mods you want and get them all in one zip file. Files come straight from Modrinth.</p>
+      <div class="stats">
+        <span><strong id="totalCount">0</strong> mods</span>
+        <span><strong id="shownCount">0</strong> shown</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Search and filters">
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search by name, author, or what it does..." aria-label="Search mods" autocomplete="off">
+      </div>
+      <div class="filter-row" id="loaderFilters" role="group" aria-label="Filter by mod loader">
+        <button type="button" class="chip active" data-loader="all">All loaders</button>
+        <button type="button" class="chip" data-loader="fabric">Fabric</button>
+        <button type="button" class="chip" data-loader="neoforge">NeoForge</button>
+        <button type="button" class="chip" data-loader="forge">Forge</button>
+        <button type="button" class="chip" data-loader="quilt">Quilt</button>
+      </div>
+      <div class="select-row">
+        <div class="select-group">
+          <label for="version">Minecraft version</label>
+          <select id="version">
+            <option value="all">All versions</option>
+          </select>
+        </div>
+        <div class="select-group">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="downloads">Most downloads</option>
+            <option value="name">Name (A to Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+
+    <p id="empty" class="empty" hidden>No mods match your search. Try another word or loader.</p>
+
+    <section class="all-download" aria-label="Download all mods">
+      <h2>Download all</h2>
+      <p>Get every mod shown on this page, plus the required dependencies, in one zip file. Set the Minecraft version and mod loader filters first to pick which files you get.</p>
+      <p class="all-note">This can be a large download. Keep this page open until it finishes.</p>
+      <button id="downloadAll" class="pack-btn" type="button">Download all mods + dependencies (.zip)</button>
+      <p id="allStatus" class="pack-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="all-download site-files" aria-label="Website files">
+      <h2>Website files</h2>
+      <p>Get every file of this website in one zip: the page, the styles, the code and the mod data.</p>
+      <ul class="file-list">
+        <li><code>index.html</code> page layout</li>
+        <li><code>style.css</code> styles</li>
+        <li><code>app.js</code> filters, download links, packs</li>
+        <li><code>mods.js</code> mod and dependency data</li>
+        <li><code>worker.js</code>, <code>deploy.json</code> hosting files</li>
+      </ul>
+      <a class="pack-btn file-btn" href="minecraft-performance-mods-site.zip" download>Download website files (.zip)</a>
+    </section>
+  </main>
+
+  <div id="packBar" class="pack-bar" hidden>
+    <div class="wrap pack-inner">
+      <div class="pack-info">
+        <span id="packCount">0 mods in pack</span>
+        <span id="packStatus" class="pack-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="pack-actions">
+        <button id="packDownload" class="pack-btn" type="button">Download pack (.zip)</button>
+        <button id="packClear" class="pack-clear" type="button">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="wrap footer">
+    <p>Mod files come from Modrinth. The download button gives the file for the version and loader you pick. Open a mod's "Mod download and dependencies" section to see its file and the mods it needs. Put the files in your Minecraft mods folder and start the game.</p>
+  </footer>
+
+  <script src="mods.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
